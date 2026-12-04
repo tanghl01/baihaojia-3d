@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f1f5f9">
+<title>摆好家 · 房间布置</title>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="摆好家首页"><span class="mark"><i data-lucide="house"></i></span>摆好家</a>
+  <span class="crumb">我的空间 <span> / </span> 小卧室</span>
+  <div class="top-actions"><button id="theme" class="icon" aria-label="切换深浅配色"><i data-lucide="sun-moon"></i></button><button id="save" class="primary"><i data-lucide="bookmark"></i> 保存方案</button></div>
+</header>
+<div class="shell">
+  <aside class="sidebar" aria-label="工作台导航">
+    <nav>
+      <button data-nav="room" aria-pressed="true"><i data-lucide="layout-grid"></i>房间布置</button>
+      <button data-nav="gallery" aria-pressed="false"><i data-lucide="images"></i>搭配案例</button>
+      <button data-nav="catalog" aria-pressed="false"><i data-lucide="shopping-bag"></i>商品收藏 <span id="catalog-count" class="count"></span></button>
+      <button data-nav="photo" aria-pressed="false"><i data-lucide="image"></i>房间照片</button>
+    </nav>
+    <div class="rooms"><span class="small">我的空间</span><button id="room-edit"><i data-lucide="door-open"></i><span>小卧室<small id="room-size"></small></span><i data-lucide="pencil"></i></button></div>
+    <div class="sidebar-footer">摆好家 <span>本地工作台</span></div>
+  </aside>
+  <main>
+    <section id="room-page">
+      <div class="heading"><div><h1>房间布置</h1><p id="scene-label">示例卧室 · 米制三维场景</p></div><div class="row stage-actions"><button data-nav="photo"><i data-lucide="camera"></i> 用我的照片</button><button id="room-product" class="primary"><i data-lucide="plus"></i> 添加商品试摆</button></div></div>
+      <div id="real-cases" class="real-cases" aria-label="实拍房间案例"></div>
+      <nav class="modes" aria-label="布置任务">
+        <button data-mode="rearrange" aria-pressed="false"><i data-lucide="move"></i> 重新布置</button>
+        <button data-mode="try" aria-pressed="true"><i data-lucide="armchair"></i> 购买前试摆</button>
+        <button data-mode="budget" aria-pressed="false"><i data-lucide="wallet"></i> 低预算改造</button>
+      </nav>
+      <div class="workspace">
+        <section class="card editor" aria-label="三维场景">
+          <div class="card-head"><strong id="stage-title">房间试摆</strong><div class="segment" aria-label="视角"><button data-view="photo" aria-pressed="false">实景</button><button data-view="3d" aria-pressed="true">三维</button><button data-view="plan" aria-pressed="false">俯视</button></div></div>
+          <div id="scene"><div id="stage-photo" hidden><div id="stage-frame"><img id="stage-image" alt="用于试摆的房间原始照片"><div id="stage-points"></div></div></div><img id="stage-occlusion" alt="" hidden><p id="scene-fallback" hidden>浏览器暂时无法启用三维。仍可使用俯视和位置输入。</p><div id="plan" hidden></div></div>
+          <footer class="stage-foot"><span id="stage-hint">拖动家具摆放，拖动空白旋转视角</span><button id="toggle-detail" hidden>床面近景</button><button id="toggle-before" hidden>查看摆放前</button><button id="calibrate-photo" hidden>校准照片</button><button id="download-scene" hidden>导出效果图</button><button id="refine-scene" hidden>AI 精修</button><button id="reset-view" class="quiet"><i data-lucide="focus"></i> 重置视角</button></footer>
+        </section>
+        <aside class="inspect card">
+          <div class="inspector-title"><h2 id="task-title"></h2><p id="task-copy"></p></div>
+          <div id="budget-panel" hidden><label>预算（元）<input id="budget" type="number" min="0" max="100000" step=".01" value="500"></label><label>想改善什么<select id="goal"><option value="storage">增加收纳</option><option value="lighting">增加照明</option><option value="other">补一件装饰</option><option value="space">优先留空</option></select></label></div>
+          <button id="task-action" class="primary wide"></button>
+          <div id="fit-comparison" class="fit-comparison" hidden></div>
+          <div id="selection"></div>
+          <div id="verdict" class="verdict" role="status"></div>
+          <div class="total"><span>方案参考合计</span><strong id="total"></strong></div>
+          <p class="small" id="cost-note">运费、安装与另购配件以来源页为准</p>
+        </aside>
+      </div>
+      <div class="section-title"><h2>场景里的物品</h2><div class="row"><button id="add-decor"><i data-lucide="plus"></i> 小摆件</button><button id="add-owned" class="quiet"><i data-lucide="plus"></i> 已有家具</button></div></div>
+      <div id="placed" class="placed"></div>
+      <section aria-labelledby="quick-title"><div class="section-title"><h2 id="quick-title">从收藏里试摆</h2><button data-nav="catalog" class="quiet">全部商品</button></div><div id="quick-catalog" class="catalog"></div></section>
+    </section>
+    <section id="gallery-page" hidden>
+      <div class="heading"><div><h1>搭配案例</h1><p>选一个用途，打开实拍房间试一遍。</p></div><button data-nav="photo"><i data-lucide="camera"></i> 用我的房间</button></div>
+      <div id="gallery-featured" class="gallery-scenarios"></div>
+    </section>
+    <section id="catalog-page" hidden>
+      <div class="heading"><div><h1>商品收藏</h1><p>按具体款式保存尺寸、参考价和来源</p></div><button id="import" class="primary"><i data-lucide="plus"></i> 添加商品</button></div>
+      <div class="filter"><label class="search"><i data-lucide="search"></i><input id="query" aria-label="搜索商品" placeholder="按名称、货号搜索"></label><label class="sr-only" for="platform">平台</label><select id="platform"><option value="">全部来源</option></select></div>
+      <div id="catalog" class="catalog"></div>
+    </section>
+    <section id="photo-page" hidden>
+      <div class="heading"><div><h1>房间照片</h1><p>以实景为参考，确认墙长、家具和门的位置</p></div><button id="photo-pick" class="primary"><i data-lucide="upload"></i>添加照片</button></div>
+      <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <div class="workspace"><section class="card photo-card"><div id="photos"></div><div id="photo-list" class="photo-list"></div></section>
+      <section class="card photo-guide"><h2>建立实测场景</h2><p>量房间尺寸。选一张能看见地面的照片，标出已知尺寸的四个地面点，就能在原照片上试摆。</p><button id="photo-room">设置实测尺寸</button><button id="open-photo-stage">在这张照片上试摆</button><button id="photo-add-owned">记录照片里的家具</button><h2>导入三维扫描</h2><p>选择已对齐地面的带贴图 GLB 文件，并用实测宽度校准。</p><button id="import-room-scan">导入房间 GLB</button><div id="scan-status" class="small"></div><button id="edit-room-scan" hidden>重校扫描</button><button id="remove-room-scan" hidden>移除扫描</button></section></div>
+    </section>
+  </main>
+</div>
+<dialog id="form-dialog"><form id="editor-form" method="dialog"></form></dialog>
+<dialog id="refine-dialog" aria-labelledby="refine-title">
+  <form method="dialog">
+    <h2 id="refine-title">AI 精修效果图</h2>
+    <p id="refine-status" class="small" role="status"></p>
+    <div id="refine-comparison" class="refine-comparison" hidden>
+      <figure><img id="refine-draft" alt="当前试摆效果"><figcaption>当前试摆</figcaption></figure>
+      <figure><img id="refine-result" alt="模型精修效果"><figcaption>AI 精修</figcaption></figure>
+    </div>
+    <div class="form-actions"><button>关闭</button><a id="refine-download" class="download-button" hidden>下载精修图</a><button id="refine-generate" class="primary" type="button" disabled>生成精修图</button></div>
+  </form>
+</dialog>
+<input id="room-scan-input" type="file" accept=".glb" hidden>
+<input id="item-model-input" type="file" accept=".glb" hidden>
+<div id="notice" class="notice" role="status" hidden></div>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>
