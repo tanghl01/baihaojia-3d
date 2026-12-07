@@ -4,9 +4,13 @@
 
 ![阅读角、湖景餐桌和复古会客角的实景试摆](real-case-previews/curated.jpg)
 
-## 快速开始
+## 安装与启动
 
-需要 Node.js 22.12 或更新的版本，以及支持 WebGL 2 的浏览器。浏览器测试使用 Microsoft Edge。
+需要 Node.js 22.12 或更新版本，以及支持 WebGL 2 的浏览器。
+
+### Windows
+
+安装 Node.js 后，在 PowerShell 运行：
 
 ```powershell
 git clone https://github.com/tanghl01/baihaojia-3d.git
@@ -15,15 +19,26 @@ npm ci
 npm run dev
 ```
 
-打开 [搭配案例](http://127.0.0.1:4175/?page=gallery) 可以直接试用全部案例。也可以从左侧「房间照片」导入自己的空间。
+### Linux
+
+安装 Node.js 后，在终端运行：
+
+```bash
+git clone https://github.com/tanghl01/baihaojia-3d.git
+cd baihaojia-3d
+npm ci
+npm run dev
+```
+
+打开 [本机工作台](http://127.0.0.1:4175/) 后，从「房间照片」导入自己的空间，或进入 [搭配案例](http://127.0.0.1:4175/?page=gallery) 打开现成布局。启动工作台的终端需要保持运行。
 
 ## 三个使用场景
 
 | 场景 | 主案例 | 其他案例 |
 | --- | --- | --- |
-| 已有物品重新布置 | [复古会客角](http://127.0.0.1:4175/?case=classic) 模拟两个小物件重叠，再重新摆开。原有古董花器保留，新增费用为 ¥0。 | 客厅茶几 |
+| 已有物品重新布置 | [复古会客角](http://127.0.0.1:4175/?case=classic) 调整桌面的摆件位置，保留花器并避开物品重叠。 | 客厅茶几 |
 | 购买前试摆 | [日光阅读角](http://127.0.0.1:4175/?case=sunroom) 对比 30 cm 环灯和 15 cm 台灯。案例将木墩设为 28 × 26 cm，试出哪款能放下。 | 卧室床头、玄关收纳 |
-| 低预算改造 | [湖景餐桌](http://127.0.0.1:4175/?case=dining) 保留已有花瓶和碗，从案例给定商品中找出预算 ¥8 以内、能放下的最低价单件，示例结果为 ¥7.99 的杯蜡。 | 窗边书桌 |
+| 预算内改造 | [湖景餐桌](http://127.0.0.1:4175/?case=dining) 保留已有花瓶和碗，再按预算和承托面尺寸挑选可以放下的装饰品。 | 窗边书桌 |
 
 三组主案例支持近景与全景切换。两个取景来自同一次实拍全景，切换时保留摆放坐标。玻璃环灯可以开关，照片原有光线保留。卧室也有床面近景，软体摆件示例使用接触阴影和局部床单变形模拟。
 
@@ -48,16 +63,16 @@ GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1
 
 本地 Vite 开发和预览均挂载 `/api/image-refinement`。静态构建提供完整的本地试摆功能，部署精修功能时需要同源后端。默认模型为 Nano Banana 2.1，也可切换到 `gemini-3-pro-image`。[Gemini 图片编辑文档](https://ai.google.dev/gemini-api/docs/image-generation)
 
-## 验证与构建
+## 构建网页
 
-```powershell
-# 让 npm run dev 在另一个终端保持运行
-npm test
+Windows 和 Linux 都可在仓库目录执行：
+
+```bash
 npm run build
 npx vite preview --host 127.0.0.1 --port 4176
 ```
 
-浏览器测试覆盖三个使用场景、近景切换、承托面与隔层校验、商品图导入、照片校准、GLB 导入和 PNG 导出。精修测试使用模拟图片服务。
+构建结果位于 `dist/`。本机预览访问 [4176 端口](http://127.0.0.1:4176/)。将 `dist/` 放到静态站点可提供照片导入、试摆、几何核对与本地导出。启用 AI 精修时，同时部署同源的图片接口。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -67,7 +82,6 @@ npx vite preview --host 127.0.0.1 --port 4176
 | `src/catalog.js`、`src/realCases.js` | 商品规格、价格来源、实拍案例和取景配置 |
 | `src/imageRefine.js`、`server/imageRefinement.js` | 精修弹窗、图片服务接口和密钥隔离 |
 | `public/assets/`、`real-case-previews/` | 演示资产与导出的效果图 |
-| `tests/` | Playwright 浏览器测试 |
 
 ## 测量和素材说明
 
